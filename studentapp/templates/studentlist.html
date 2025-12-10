@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">First Name</th>
+      <th scope="col">Last Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">Phone</th>
+      <th scope="col">Branch</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for i in student %}
+    <tr>
+      <th scope="row">{{i.id}}</th>
+      <td>{{i.fname}}</td>
+      <td>{{i.lname}}</td>
+      <td>{{i.email}}</td>
+      <td>{{i.phone}}</td>
+      <td>{{i.branch}}</td>
+      <td>
+        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#viewModal{{i.id}}">
+          <i class="fa-solid fa-circle-info"></i>View</button>
+        <!-- modal student list -->
+         <!-- Button trigger modal -->
+
+
+<!-- Modal -->
+            <div class="modal fade" id="viewModal{{i.id}}" tabindex="-1" aria-labelledby="viewModalLabel{{i.id}}" aria-hidden="true">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="viewModalLabel{{i.id}}">Student:{{i.fname}}{{i.lname}}</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                    <ul>
+                      <li><strong>Student id:</strong>{{i.id}}</li>
+                      <li><strong>Student Firstname:</strong>{{i.fname}}</li>
+                      <li><strong>Student Lastname:</strong>{{i.lname}}</li>
+                      <li><strong>Student Email:</strong>{{i.email}}</li>
+                      <li><strong>Student Phone:</strong>{{i.phone}}</li>
+                      <li><strong>Student Branch:</strong>{{i.branch}}</li>
+                    </ul>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+         <a href="{% url 'updatelist' i.id %}" class="btn btn-warning btn-sm"><i class="fa-solid fa-file-pen"></i>Update</a>
+        <a href="{% url 'delete' i.id %}" class="btn btn-danger btn-sm"><i class="fa-solid fa-delete-left"></i>Delete</button>     
+      
+      </td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+
+
+{% endblock content %}

@@ -1,0 +1,17 @@
+
+{%extends "base.html"%}
+
+{% block content %}
+<center><form style="color:navy" action="{% url 'delete' partdata1.id %}" method="post">
+    {% csrf_token %}
+
+    <h3>Id:{{partdata1.id}}</h3>
+    <h3>FirstName:{{partdata1.fname}}</h3>
+    <h3>LastName:{{partdata1.lname}}</h3>
+    <h3>Email:{{partdata1.email}}</h3>
+    <h3>PhoneNo:{{partdata1.phone}}</h3>
+    <h3>Branch:{{partdata1.branch}}</h3>
+    <input type="submit" value="delete">
+</form></center>
+<a href="/">goback</a>
+{% endblock content %}
